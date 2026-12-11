@@ -1,0 +1,48 @@
+{
+  "name": "mydb-desktop",
+  "version": "1.0.0",
+  "description": "MyDB — Standalone MariaDB Server + AI Database Studio (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.acrobite.mydb",
+    "productName": "MyDB",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "extraResources": [
+      {
+        "from": "mariadb",
+        "to": "mariadb",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "php",
+        "to": "php",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "bootstrap-icons": "^1.13.2",
+    "mysql2": "^3.11.3"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
